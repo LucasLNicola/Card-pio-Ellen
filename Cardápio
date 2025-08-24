@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedidos - Doces Brasileiros</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .item { margin-bottom: 10px; }
+    .total { margin-top: 20px; font-weight: bold; }
+    button { padding: 10px; background: green; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>🍬 Doces e Salgados Brasileiros</h2>
+
+  <div class="item">
+    Brigadeiro (MXN 10) - Quantidade:
+    <input type="number" id="brigadeiro" value="0" min="0">
+  </div>
+
+  <div class="item">
+    Coxinha (MXN 20) - Quantidade:
+    <input type="number" id="coxinha" value="0" min="0">
+  </div>
+
+  <div class="item">
+    Bolinha de Queijo (MXN 15) - Quantidade:
+    <input type="number" id="bolinha" value="0" min="0">
+  </div>
+
+  <div class="item">
+    Bolo fatia (MXN 25) - Quantidade:
+    <input type="number" id="bolo" value="0" min="0">
+  </div>
+
+  <div class="total" id="total">Total: MXN 0</div>
+
+  <button onclick="enviarWhatsApp()">📲 Fazer Pedido no WhatsApp</button>
+
+  <script>
+    const precos = {
+      brigadeiro: 10,
+      coxinha: 20,
+      bolinha: 15,
+      bolo: 25
+    };
+
+    function calcularTotal() {
+      let total = 0;
+      for (let item in precos) {
+        const qtd = parseInt(document.getElementById(item).value) || 0;
+        total += qtd * precos[item];
+      }
+      document.getElementById("total").innerText = "Total: MXN " + total;
+      return total;
+    }
+
+    document.querySelectorAll("input").forEach(input => {
+      input.addEventListener("input", calcularTotal);
+    });
+
+    function enviarWhatsApp() {
+      const nome = "Cliente"; // depois pode adicionar um campo para o cliente colocar o nome
+      const brigadeiro = document.getElementById("brigadeiro").value;
+      const coxinha = document.getElementById("coxinha").value;
+      const bolinha = document.getElementById("bolinha").value;
+      const bolo = document.getElementById("bolo").value;
+      const total = calcularTotal();
+
+      let mensagem = `Olá, gostaria de fazer um pedido:\n\n`;
+      if (brigadeiro > 0) mensagem += `- Brigadeiros: ${brigadeiro}\n`;
+      if (coxinha > 0) mensagem += `- Coxinhas: ${coxinha}\n`;
+      if (bolinha > 0) mensagem += `- Bolinhas de Queijo: ${bolinha}\n`;
+      if (bolo > 0) mensagem += `- Bolos: ${bolo}\n`;
+      mensagem += `\n💰 Total: MXN ${total}`;
+
+      const telefone = "52XXXXXXXXXX"; // número da sua amiga no formato internacional (+52 México)
+      const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
